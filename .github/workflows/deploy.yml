@@ -1,18 +1,17 @@
-# Pubblica Eventi Melbourne su GitHub Pages.
-# - ogni lunedì alle 7:00 di Melbourne (e su richiesta): raccoglie gli eventi della settimana, li salva e ripubblica
-# - a ogni push su main: ripubblica la pagina con gli eventi già salvati
+# Pubblica Eventi Melbourne su GitHub Pages a ogni push su main.
+# La raccolta degli eventi si fa sul Mac (ogni lunedì), perché Eventbrite, Moshtix ed Eventfinda
+# bloccano i server di GitHub: il Mac carica eventi.json e questo workflow ripubblica.
+# Su richiesta si può comunque provare la raccolta qui (spunta "Raccogli di nuovo gli eventi").
 name: Eventi e pubblicazione
 on:
   push:
     branches: [main]
-  schedule:
-    - cron: '0 20 * * 0' # domenica 20:00 UTC = lunedì 7:00 a Melbourne (ora legale), 6:00 d'inverno
   workflow_dispatch:
     inputs:
       raccogli:
         description: 'Raccogli di nuovo gli eventi'
         type: boolean
-        default: true
+        default: false
 permissions:
   contents: write
   pages: write
@@ -22,7 +21,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   raccolta:
-    if: github.event_name == 'schedule' || inputs.raccogli
+    if: inputs.raccogli
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
