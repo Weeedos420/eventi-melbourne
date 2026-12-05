@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eventi Melbourne</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Eventi">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+/* VOICE: a calm, native-feeling iOS app for one person planning their week out
+   IDEA: Apple Calendar's week strip + Settings-style inset grouped lists + a bottom sheet per event
+   PICTURE: the week strip and the grouped listing itself; each row led by a coloured category glyph
+   COLOUR and TYPE: system greys, white cards / black at night, Calendar red for the chosen day, iOS blue for actions; SF Pro (Inter fallback)
+   LAYOUT: large title, sticky translucent bar with days + search, chips, grouped sections by time of day, sheet on tap */
+:root{color-scheme:light dark;--bg:light-dark(#f2f2f7,#000);--card:light-dark(#fff,#1c1c1e);--card2:light-dark(#f2f2f7,#2c2c2e);--ink:light-dark(#000,#fff);--mut:light-dark(#6e6e73,#98989f);--sep:light-dark(rgba(60,60,67,.18),rgba(84,84,88,.6));--blue:light-dark(#007aff,#0a84ff);--red:light-dark(#ff3b30,#ff453a);--bar:light-dark(rgba(242,242,247,.82),rgba(0,0,0,.78))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 4px}
+h1{font:800 34px/1.1 -apple-system,"SF Pro Display",Inter,sans-serif;letter-spacing:-.02em;margin:0}
+.sub{color:var(--mut);font-size:15px;margin-top:4px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bar);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:.5px solid var(--sep)}
+.days{display:flex;gap:2px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 0 6px;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.day{flex:1 0 52px;scroll-snap-align:start;border:0;background:none;color:var(--ink);font:inherit;cursor:pointer;padding:2px 0;min-height:64px;display:grid;justify-items:center;gap:3px}
+.day small{font-size:12px;font-weight:600;color:var(--mut);text-transform:uppercase}
+.day b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;font-size:20px;font-weight:600}
+.day i{font-style:normal;font-size:11px;color:var(--mut)}
+.day.today b{color:var(--red)}
+.day[aria-pressed=true] b{background:var(--red);color:#fff}
+.srch{display:flex;gap:8px;padding:4px 0 10px}
+input[type=search]{flex:1;font:inherit;font-size:17px;padding:8px 12px 8px 34px;border:0;border-radius:10px;background:light-dark(rgba(118,118,128,.12),rgba(118,118,128,.24)) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%238e8e93' stroke-width='2.2'%3E%3Ccircle cx='7' cy='7' r='5.5'/%3E%3Cpath d='M11 11l4 4'/%3E%3C/svg%3E") 11px 50%/15px no-repeat;color:var(--ink);min-height:40px;-webkit-appearance:none}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;font-family:inherit;font-size:15px;font-weight:600;line-height:1;min-height:36px;padding:0 14px;border:0;border-radius:18px;background:var(--card);color:var(--ink);cursor:pointer;white-space:nowrap}
+.chip em{font-style:normal;font-weight:400;color:var(--mut);margin-left:5px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chip[aria-pressed=true] em{color:inherit;opacity:.65}
+.chip.tog[aria-pressed=true]{background:var(--blue);color:#fff}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+h2{font-size:22px;font-weight:700;margin:24px 4px 2px;letter-spacing:-.01em}
+.hd{font-size:13px;color:var(--mut);text-transform:uppercase;margin:22px 16px 6px;letter-spacing:.01em}
+.grp{background:var(--card);border-radius:12px;overflow:hidden}
+.row{display:grid;grid-template-columns:30px 52px minmax(0,1fr) 14px;align-items:center;gap:0 12px;width:100%;border:0;background:none;color:var(--ink);font:inherit;text-align:left;padding:11px 14px;cursor:pointer;position:relative}
+.row+.row::before{content:"";position:absolute;top:0;left:56px;right:0;border-top:.5px solid var(--sep)}
+.row:active{background:var(--card2)}
+.ic{width:30px;height:30px;border-radius:7px;display:grid;place-items:center;background:var(--cc)}
+.ic svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tm{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tm.no{color:var(--mut);font-weight:400;font-size:13px}
+.ti{font-weight:600;font-size:16px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ti .s{color:var(--red);font-size:13px}
+.me{font-size:14px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.chev{color:light-dark(#c4c4c7,#5a5a5e);font-size:20px}
+.more{display:block;width:100%;margin:12px 0;min-height:48px;font-family:inherit;font-size:17px;font-weight:600;border:0;border-radius:12px;background:var(--card);color:var(--blue);cursor:pointer}
+.empty{padding:48px 16px;color:var(--mut);text-align:center}
+footer{color:var(--mut);font-size:13px;padding:28px 4px 48px;text-align:center}
+/* sheet */
+.scrim{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .25s}
+.sheet{position:fixed;z-index:21;left:0;right:0;bottom:0;margin:0 auto;max-width:620px;max-height:92vh;overflow-y:auto;background:var(--bg);border-radius:14px 14px 0 0;transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.9,.25,1);padding:8px 16px calc(24px + env(safe-area-inset-bottom));overscroll-behavior:contain}
+.open .scrim{opacity:1;pointer-events:auto}.open .sheet{transform:none}
+@media(min-width:700px){.sheet{bottom:50%;border-radius:14px;transform:translateY(60%) scale(.96);opacity:0;transition:transform .28s,opacity .2s}.open .sheet{transform:translateY(50%);opacity:1}}
+@media(prefers-reduced-motion:reduce){.sheet,.scrim{transition:none}}
+.grab{width:36px;height:5px;border-radius:3px;background:var(--sep);margin:0 auto 10px}
+.sh-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--cc)}
+.x{width:32px;height:32px;border-radius:50%;border:0;background:var(--card2);color:var(--mut);font-size:17px;cursor:pointer;flex:none}
+.sheet h3{font-size:26px;font-weight:800;line-height:1.15;letter-spacing:-.02em;margin:8px 0 14px;text-wrap:balance}
+.desc{font-size:16px;color:var(--ink);margin:0 4px 16px;line-height:1.45}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:12px;border:0;font-family:inherit;font-size:17px;font-weight:600;text-decoration:none;cursor:pointer;background:var(--card);color:var(--blue)}
+.btn.pri{background:var(--blue);color:#fff;grid-column:1/-1}
+.btn svg{width:20px;height:20px;fill:currentColor}
+.info .r{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:12px 16px;position:relative;font-size:16px}
+.info .r+.r::before{content:"";position:absolute;top:0;left:16px;right:0;border-top:.5px solid var(--sep)}
+.info .k{color:var(--mut)}
+.info a{color:var(--blue);text-decoration:none}
+.art{display:flex;align-items:center;gap:10px;padding:10px 12px 10px 16px;position:relative}
+.art+.art::before{content:"";position:absolute;top:0;left:16px;right:0;border-top:.5px solid var(--sep)}
+.art span{flex:1;font-weight:600;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lk{display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 11px;border-radius:16px;font-size:14px;font-weight:600;text-decoration:none;color:#fff;white-space:nowrap}
+.lk.am{background:linear-gradient(180deg,#fa5c71,#f9243f)}.lk.yt{background:#ff0000}
+.lk svg{width:14px;height:14px;fill:#fff}
+.note{font-size:13px;color:var(--mut);margin:6px 16px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><h1>Eventi</h1><div class="sub" id="sub">Melbourne e Victoria · carico…</div></header>
+</div>
+<div class="bar"><div class="wrap">
+  <nav class="days" id="days" aria-label="Giorni"></nav>
+  <div class="srch"><input type="search" id="q" placeholder="Artista, locale, quartiere" aria-label="Cerca"></div>
+</div></div>
+<div class="wrap">
+  <div class="chips" id="cats" aria-label="Generi"></div>
+  <div class="chips" style="padding-top:8px">
+    <button class="chip tog" id="sera" aria-pressed="false">Dalle 18</button>
+    <button class="chip tog" id="free" aria-pressed="false">Gratis</button>
+    <button class="chip tog" id="fav" aria-pressed="false">Salvati</button>
+  </div>
+  <main id="list"></main>
+  <footer id="foot">Fonti: Eventbrite, Moshtix, Beat, Eventfinda, Concrete Playground · cinema Astor, ACMI, Palace, Lido, Classic, Cameo · si aggiorna ogni lunedì</footer>
+</div>
+<div id="modal"><div class="scrim" id="scrim"></div><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sht"></div></div>
+<script>
+{
+const P={note:'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',wave:'<path d="M2 12h2M6 8v8M10 4v16M14 7v10M18 10v4M22 12h-2"/>',cls:'<path d="M12 3v12"/><circle cx="9" cy="17" r="3"/><path d="M12 3c3 1 5 3 5 6"/>',film:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M3 15h18M8 5v4M16 5v4M8 15v4M16 15v4"/>',wine:'<path d="M8 3h8c0 5-1 8-4 8s-4-3-4-8zM12 11v9M8 21h8"/>',mask:'<circle cx="12" cy="12" r="9"/><path d="M8 14c1.5 2 6.5 2 8 0M9 9h.01M15 9h.01"/>',art:'<path d="M12 3a9 9 0 100 18c1 0 1.5-.8 1.5-1.5 0-1.5-1-1.5-1-3s1-2 2.5-2H18a3 3 0 003-3c0-4.7-4-8.5-9-8.5z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/>',bag:'<path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 016 0v2"/>',run:'<path d="M13 4a1.5 1.5 0 100 .1M10 21l2-6-3-3 3-4 3 3h3M6 13l3-1"/>',book:'<path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 19V5"/>',kid:'<circle cx="12" cy="9" r="5"/><path d="M12 14v7M9 21h6"/>',dots:'<circle cx="6" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="18" cy="12" r="1"/>'};
+const CAT={live:['Live & gig','#ff3b30','note'],club:['Techno & club','#af52de','wave'],classica:['Classica & orchestra','#a2845e','cls'],cinema:['Cinema','#30b0c7','film'],vino:['Vino, cibo & drink','#ff2d55','wine'],teatro:['Teatro & comedy','#ff9500','mask'],arte:['Arte & mostre','#007aff','art'],mercati:['Mercati','#34c759','bag'],sport:['Sport & outdoor','#00c7be','run'],corsi:['Corsi & talk','#5856d6','book'],famiglia:['Famiglia','#ffcc00','kid'],altro:['Altro','#8e8e93','dots']};
+const AM='<svg viewBox="0 0 24 24"><path d="M19 3v12.5a3 3 0 11-2-2.8V7.3l-8 1.6v8.6a3 3 0 11-2-2.8V5.2z"/></svg>',YT='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+const GG=['Dom','Lun','Mar','Mer','Gio','Ven','Sab'],GL=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'],MM=['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const enc=encodeURIComponent;
+const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const fd=s=>{const d=pd(s);return `${GL[d.getDay()]} ${d.getDate()} ${MM[d.getMonth()]}`};
+const store={get(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+let EV=[],giorni=[],today=iso(new Date()),st={day:null,cats:new Set(store.get('cats',[])),q:'',free:false,sera:false,fav:false,lim:100};
+let saved=new Set(store.get('saved',[])),aperto=null,lastFocus=null;
+const key=e=>e.u||e.t+e.d;
+const lungo=e=>(pd(e.e)-pd(e.d))/864e5>=2;
+const icon=c=>{const[,col,g]=CAT[c]||CAT.altro;return `<span class="ic" style="--cc:${col}"><svg viewBox="0 0 24 24">${P[g]}</svg></span>`};
+
+function base(g){
+  const q=st.q.toLowerCase();
+  return EV.filter(e=>e.d<=g&&e.e>=g
+    &&(!q||(e.t+' '+e.v+' '+e.z+' '+(e.a||[]).join(' ')).toLowerCase().includes(q))
+    &&(!st.free||/^(gratis|free|\$0(\.00)?)$/i.test((e.p||'').trim()))
+    &&(!st.sera||!e.h||e.h>='18:00')
+    &&(!st.fav||saved.has(key(e))));
+}
+function renderDays(){
+  $('days').innerHTML=giorni.map(g=>{const d=pd(g),n=base(g).length;
+    return `<button class="day${g===today?' today':''}" data-g="${g}" aria-pressed="${g===st.day}" aria-label="${fd(g)}, ${n} eventi"><small>${GG[d.getDay()]}</small><b>${d.getDate()}</b><i>${n}</i></button>`}).join('');
+}
+function renderCats(lista){
+  const c={};lista.forEach(e=>c[e.c]=(c[e.c]||0)+1);
+  $('cats').innerHTML=`<button class="chip" data-c="" aria-pressed="${!st.cats.size}">Tutto<em>${lista.length}</em></button>`+
+    Object.keys(CAT).filter(k=>c[k]||st.cats.has(k)).map(k=>`<button class="chip" data-c="${k}" aria-pressed="${st.cats.has(k)}">${CAT[k][0]}<em>${c[k]||0}</em></button>`).join('');
+}
+function riga(e,i){
+  const fine=e.e!==e.d?`fino al ${pd(e.e).getDate()} ${MM[pd(e.e).getMonth()]}`:'';
+  const me=[e.v||e.z,fine,e.p].filter(Boolean).map(esc).join(' · ');
+  return `<button class="row" data-i="${i}">${icon(e.c)}<span class="tm${e.h?'':' no'}">${e.h?esc(e.h):'—'}</span>
+<span><span class="ti">${saved.has(key(e))?'<span class="s">★ </span>':''}${esc(e.t)}</span><span class="me" style="display:block">${me}</span></span><span class="chev">›</span></button>`;
+}
+const fasce=[['Mattina','00:00','12:00'],['Pomeriggio','12:00','18:00'],['Sera','18:00','22:00'],['Notte','22:00','24:00']];
+let vis=[];
+function render(){
+  renderDays();
+  const tutti=base(st.day);renderCats(tutti);
+  const sel=tutti.filter(e=>!st.cats.size||st.cats.has(e.c));
+  const giorno=sel.filter(e=>!lungo(e)),corso=sel.filter(lungo);
+  vis=[];const add=list=>list.map(e=>{vis.push(e);return riga(e,vis.length-1)}).join('');
+  let h=`<h2>${fd(st.day).replace(/^./,c=>c.toUpperCase())}</h2><div class="note" style="margin:0 4px">${giorno.length} eventi${corso.length?` · ${corso.length} in corso più giorni`:''}</div>`;
+  const mostra=giorno.slice(0,st.lim);
+  if(!giorno.length)h+='<div class="empty">Nessun evento con questi filtri.</div>';
+  for(const[n,a,b]of fasce){const l=mostra.filter(e=>e.h&&e.h>=a&&e.h<b);if(l.length)h+=`<div class="hd">${n} · ${l.length}</div><div class="grp">${add(l)}</div>`}
+  const senza=mostra.filter(e=>!e.h);if(senza.length)h+=`<div class="hd">Orario da verificare · ${senza.length}</div><div class="grp">${add(senza)}</div>`;
+  if(giorno.length>st.lim)h+=`<button class="more" id="more">Mostra altri ${giorno.length-st.lim}</button>`;
+  if(corso.length)h+=`<div class="hd">In corso più giorni · mostre, festival, rassegne · ${corso.length}</div><div class="grp">${add(corso)}</div>`;
+  $('list').innerHTML=h;
+}
+function scheda(e){
+  const[cn,cc]=CAT[e.c]||CAT.altro,on=saved.has(key(e));
+  const quando=e.e!==e.d?`dal ${fd(e.d)} al ${fd(e.e)}`:fd(e.d);
+  const dove=[e.v,e.addr||e.z].filter(Boolean).join(', ');
+  const musica=['live','club','classica'].includes(e.c);
+  const art=(e.a&&e.a.length?e.a:(musica?[e.t]:[]));
+  let h=`<div class="grab"></div><div class="sh-top"><span class="pill" style="--cc:${cc}">${icon(e.c)} ${cn}</span><button class="x" id="close" aria-label="Chiudi">✕</button></div>
+<h3 id="sht">${esc(e.t)}</h3>${e.desc?`<p class="desc">${esc(e.desc)}</p>`:''}
+<div class="acts"><a class="btn pri" href="${esc(e.u)}" target="_blank" rel="noopener">${e.src==='Concrete Playground'||e.src==='Beat'?'Info e biglietti':'Biglietti'}</a>`;
+  if(e.c==='cinema')h+=`<a class="btn" href="https://www.youtube.com/results?search_query=${enc(e.t+' trailer')}" target="_blank" rel="noopener">${YT} Trailer</a>`;
+  h+=`<button class="btn" id="save" aria-pressed="${on}">${on?'★ Salvato':'☆ Salva'}</button>${dove?`<a class="btn" href="https://maps.apple.com/?q=${enc(dove)}" target="_blank" rel="noopener">Mappa</a>`:''}</div>
+<div class="grp info"><div class="r"><span class="k">Quando</span><span>${esc(quando)}${e.h?` · ${esc(e.h)}`:''}</span></div>
+${dove?`<div class="r"><span class="k">Dove</span><span>${esc(e.v)}${e.addr||e.z?`<br><span style="color:var(--mut)">${esc(e.addr||e.z)}</span>`:''}</span></div>`:''}
+${e.p?`<div class="r"><span class="k">Prezzo</span><span>${esc(e.p)}${/gratis|free/i.test(e.p)?'':' <span style="color:var(--mut)">da</span>'}</span></div>`:''}
+${e.eta?`<div class="r"><span class="k">Età</span><span>${esc(e.eta)}</span></div>`:''}
+<div class="r"><span class="k">Fonte</span><span><a href="${esc(e.u)}" target="_blank" rel="noopener">${esc(e.src)}</a></span></div></div>`;
+  if(art.length)h+=`<div class="hd">${e.a?'Artisti':'Ascolta'}</div><div class="grp">${art.map(a=>`<div class="art"><span>${esc(a)}</span>
+<a class="lk am" href="https://music.apple.com/au/search?term=${enc(a)}" target="_blank" rel="noopener" aria-label="${esc(a)} su Apple Music">${AM} Music</a>
+<a class="lk yt" href="https://www.youtube.com/results?search_query=${enc(a+(e.c==='classica'?'':' live'))}" target="_blank" rel="noopener" aria-label="${esc(a)} su YouTube">${YT} YouTube</a></div>`).join('')}</div>
+<p class="note">I collegamenti aprono la ricerca dell'artista su Apple Music e YouTube.</p>`;
+  return h;
+}
+function apri(e){aperto=e;lastFocus=document.activeElement;$('sheet').innerHTML=scheda(e);$('sheet').scrollTop=0;document.body.classList.add('open');document.body.style.overflow='hidden';$('close').focus()}
+function chiudi(){if(!aperto)return;aperto=null;document.body.classList.remove('open');document.body.style.overflow='';lastFocus&&lastFocus.focus&&lastFocus.focus()}
+
+$('days').addEventListener('click',ev=>{const b=ev.target.closest('.day');if(!b)return;st.day=b.dataset.g;st.lim=100;location.hash='d'+st.day.replace(/-/g,'');render()});
+$('days').addEventListener('keydown',ev=>{if(!['ArrowLeft','ArrowRight'].includes(ev.key))return;const i=giorni.indexOf(st.day)+(ev.key==='ArrowRight'?1:-1);if(giorni[i]){st.day=giorni[i];render();const b=$('days').querySelector(`[data-g="${st.day}"]`);b.focus();b.scrollIntoView({inline:'nearest',block:'nearest'})}});
+$('cats').addEventListener('click',ev=>{const b=ev.target.closest('.chip');if(!b)return;const c=b.dataset.c;
+  if(!c)st.cats.clear();else st.cats.has(c)?st.cats.delete(c):st.cats.add(c);store.set('cats',[...st.cats]);st.lim=100;render()});
+$('list').addEventListener('click',ev=>{const r=ev.target.closest('.row');if(r){apri(vis[+r.dataset.i]);return}if(ev.target.id==='more'){st.lim+=100;render()}});
+$('sheet').addEventListener('click',ev=>{if(ev.target.closest('#close'))chiudi();
+  else if(ev.target.closest('#save')){const k=key(aperto);saved.has(k)?saved.delete(k):saved.add(k);store.set('saved',[...saved]);const b=$('save'),on=saved.has(k);b.setAttribute('aria-pressed',on);b.textContent=on?'★ Salvato':'☆ Salva';render()}});
+$('scrim').addEventListener('click',chiudi);
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape')chiudi()});
+for(const id of['free','sera','fav'])$(id).addEventListener('click',()=>{st[id]=!st[id];$(id).setAttribute('aria-pressed',st[id]);st.lim=100;render()});
+let tq;$('q').addEventListener('input',ev=>{clearTimeout(tq);tq=setTimeout(()=>{st.q=ev.target.value.trim();st.lim=100;render()},150)});
+
+fetch('eventi.json').then(r=>r.json()).then(j=>{
+  EV=j.eventi;
+  for(let d=pd(j.dal);iso(d)<=j.al;d.setDate(d.getDate()+1))giorni.push(iso(d));
+  const h=location.hash.match(/^#d(\d{4})(\d\d)(\d\d)$/),hd=h&&`${h[1]}-${h[2]}-${h[3]}`;
+  st.day=giorni.includes(hd)?hd:giorni.includes(today)?today:giorni[0];
+  const a=pd(j.aggiornato.slice(0,10));
+  $('sub').textContent=`Melbourne e Victoria · ${EV.length} eventi · aggiornato ${a.getDate()} ${MM[a.getMonth()]} alle ${j.aggiornato.slice(11)}`;
+  if(j.errori&&j.errori.length)$('foot').textContent+=' · Ultimo aggiornamento incompleto: '+j.errori.join('; ');
+  render();
+}).catch(()=>{$('sub').textContent='Non riesco a caricare gli eventi.'});
+// uso offline quando è installata su iPhone (nella pagina di claude.ai non è permesso: si ignora)
+if('serviceWorker' in navigator&&location.protocol==='https:'&&!location.hostname.endsWith('claude.ai'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>

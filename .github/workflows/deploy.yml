@@ -1,0 +1,63 @@
+# Pubblica Eventi Melbourne su GitHub Pages.
+# - ogni lunedì alle 7:00 di Melbourne (e su richiesta): raccoglie gli eventi della settimana, li salva e ripubblica
+# - a ogni push su main: ripubblica la pagina con gli eventi già salvati
+name: Eventi e pubblicazione
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 20 * * 0' # domenica 20:00 UTC = lunedì 7:00 a Melbourne (ora legale), 6:00 d'inverno
+  workflow_dispatch:
+    inputs:
+      raccogli:
+        description: 'Raccogli di nuovo gli eventi'
+        type: boolean
+        default: true
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  raccolta:
+    if: github.event_name == 'schedule' || inputs.raccogli
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Raccogli gli eventi
+        run: python3 raccogli.py
+      - name: Controlla che siano abbastanza (altrimenti resta online la settimana precedente)
+        run: |
+          n=$(python3 -c "import json;print(len(json.load(open('eventi.json'))['eventi']))")
+          echo "Eventi trovati: $n"
+          test "$n" -ge 200
+      - name: Salva eventi.json nel repository
+        run: |
+          git config user.name "eventi-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add eventi.json
+          git commit -qm "Eventi della settimana $(TZ=Australia/Melbourne date +%F)" || echo "Nessuna novità"
+          git push
+  pubblica:
+    needs: raccolta
+    if: always() && (needs.raccolta.result == 'success' || needs.raccolta.result == 'skipped')
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main # prende anche eventi.json appena salvato
+      - run: mkdir _site && cp -R index.html eventi.json manifest.webmanifest sw.js icons _site/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
