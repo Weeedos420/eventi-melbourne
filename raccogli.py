@@ -317,6 +317,7 @@ SALE_FUNZ = [_crea_ms(a) for a in SALE_MS]
 
 # ---------- categorie ----------
 CATEGORIE = [  # (id, parole chiave) — vince la prima che combacia
+    ("moda", r"fashion|runway|catwalk|couture|streetwear|sample sale|designer sale|clothing|clothes|wardrobe|\bstylist|personal styling|sewing|millinery|tailor|jewell?ery|\bmodelling|model casting|lookbook|thrift|op.?shop|pre.?loved|\bvamff\b"),
     ("club", r"techno|\bhouse\b|\brave\b|\bdj\b|\bdjs\b|nightclub|club night|\bedm\b|electronic|drum ?(and|&|n) ?bass|\bdnb\b|trance|\bb2b\b|warehouse|hardstyle|disco|afterparty|after party|day party|nightlife"),
     ("classica", r"orchestra|symphon|\bmso\b|quartet|philharmon|\bopera\b|choir|chamber music|chamber orchestra|classical|recital|baroque|concerto|chorale|carols|organ recital|piano trio"),
     ("cinema", r"\bfilm\b|cinema|screening|\bmovie|outdoor cinema|documentary|premiere"),
@@ -334,7 +335,7 @@ CATEGORIE = [  # (id, parole chiave) — vince la prima che combacia
 EB_CAT = {"Food & Drink": "vino", "Film, Media & Entertainment": "cinema", "Performing & Visual Arts": "teatro",
           "Sports & Fitness": "sport", "Travel & Outdoor": "sport", "Health & Wellness": "sport",
           "Family & Education": "famiglia", "School Activities": "famiglia", "Business & Professional": "corsi",
-          "Science & Technology": "corsi", "Hobbies & Special Interest": "corsi", "Fashion & Beauty": "mercati",
+          "Science & Technology": "corsi", "Hobbies & Special Interest": "corsi", "Fashion & Beauty": "moda",
           "Community & Culture": "altro", "Charity & Causes": "altro", "Government & Politics": "corsi",
           "Religion & Spirituality": "altro", "Home & Lifestyle": "altro", "Seasonal & Holiday": "altro",
           "Auto, Boat & Air": "altro", "Other": "altro"}
@@ -356,7 +357,7 @@ def categoria(ev):
     m = re.match(r"EBCAT=([^|]*)\|", ev["tag"])
     if m and m.group(1):
         if m.group(1) == "Music":
-            return "club" if re.search(CATEGORIE[0][1], ev["tag"].lower()) else "live"
+            return "club" if re.search(dict(CATEGORIE)["club"], ev["tag"].lower()) else "live"
         if m.group(1) in EB_CAT:
             return EB_CAT[m.group(1)]
     for testo_ in (ev["tag"], ev["v"]):
