@@ -317,7 +317,8 @@ SALE_FUNZ = [_crea_ms(a) for a in SALE_MS]
 
 # ---------- categorie ----------
 CATEGORIE = [  # (id, parole chiave) — vince la prima che combacia
-    ("moda", r"fashion|runway|catwalk|couture|streetwear|sample sale|designer sale|clothing|clothes|wardrobe|\bstylist|personal styling|sewing|millinery|tailor|jewell?ery|\bmodelling|model casting|lookbook|thrift|op.?shop|pre.?loved|\bvamff\b"),
+    ("moda", r"fashion|runway|catwalk|couture|streetwear|sample sale|designer sale|warehouse sale|\bstylist|personal styling|\bmodelling|model casting|lookbook|thrift|vintage clothing|clothes swap|\bvamff\b"),
+    ("crafting", r"jewell?ery|sewing|\bknit|crochet|embroider|macram|weaving|pottery|ceramic|\bclay\b|wheel throwing|hand.?building|candle.?making|candle (workshop|pouring)|soap making|wreath|floristry|flower arranging|terrarium|leather|woodwork|mosaic|printmaking|screen.?print|linocut|bookbinding|journal making|\bresin\b|tufting|calligraphy|origami|kintsugi|glass.?blowing|stained glass|\bdiy\b|\bcrafts\b|crafting|craft (workshop|class|night|session)|make your own"),
     ("club", r"techno|\bhouse\b|\brave\b|\bdj\b|\bdjs\b|nightclub|club night|\bedm\b|electronic|drum ?(and|&|n) ?bass|\bdnb\b|trance|\bb2b\b|warehouse|hardstyle|disco|afterparty|after party|day party|nightlife"),
     ("classica", r"orchestra|symphon|\bmso\b|quartet|philharmon|\bopera\b|choir|chamber music|chamber orchestra|classical|recital|baroque|concerto|chorale|carols|organ recital|piano trio"),
     ("cinema", r"\bfilm\b|cinema|screening|\bmovie|outdoor cinema|documentary|premiere"),

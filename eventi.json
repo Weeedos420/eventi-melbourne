@@ -561,7 +561,7 @@
 "src": "Eventbrite",
 "desc": "Make and glaze ceramic pieces and we'll fire it for you!",
 "addr": "29-31 Clarice Road #unit 3, Box Hill South, VIC 3128",
-"c": "corsi"
+"c": "crafting"
 },
 {
 "t": "Reservoir Crafters",
@@ -631,7 +631,7 @@
 "src": "Eventbrite",
 "desc": "Experience the joy of creating beautiful ceramics with your own hands in Melbourne!",
 "addr": "29-31 Clarice Road #unit 3, Box Hill South, VIC 3128",
-"c": "corsi"
+"c": "crafting"
 },
 {
 "t": "The 2026 Australian Nativity Scene (ANS)",
@@ -673,7 +673,7 @@
 "src": "Eventbrite",
 "desc": "Learn to craft custom polymer clay jewellery with luxurious gold and silver leaf finishes.",
 "addr": "31 Clarice Road #unit3/29, Box Hill South, VIC 3128",
-"c": "moda"
+"c": "crafting"
 },
 {
 "t": "Love Notes Candle Making Workshop",
@@ -687,7 +687,7 @@
 "src": "Eventbrite",
 "desc": "Craft a personal light of love in this candle-making workshop, where every flicker tells a story.",
 "addr": "29-31 Clarice Road #unit 3, Box Hill South, VIC 3128",
-"c": "corsi"
+"c": "crafting"
 },
 {
 "t": "Open Studio Session - Come & Paint, Open All Day.",
@@ -788,7 +788,7 @@
 "src": "Eventbrite",
 "desc": "Need help with the Makerspace equipment, or just want to work on your current project? Drop in every Monday from 12pm to 1pm",
 "addr": "50 Wheatsheaf Road, Glenroy, VIC 3046",
-"c": "mercati"
+"c": "crafting"
 },
 {
 "t": "CHRISTMAS TOGETHER AT DVLC",
@@ -816,7 +816,7 @@
 "src": "Eventbrite",
 "desc": "Art Masterclass is a premier, boutique art Studio, offering a mix of traditional craft pop-up classes in Melbourne.",
 "addr": "555 Flinders Ln, Melbourne, VIC 3008",
-"c": "arte"
+"c": "crafting"
 },
 {
 "t": "Patterned Paint and Sip Classes Melbourne: Ceramic Plates & Bowls",
@@ -830,7 +830,7 @@
 "src": "Eventbrite",
 "desc": "Unleash your creativity at Melbourne’s Paint and Sip Class! Bring your favorite drink—wine, beer, or any other— and enjoy!",
 "addr": "555 Flinders Ln, Melbourne, VIC 3008",
-"c": "corsi"
+"c": "crafting"
 },
 {
 "t": "Practise your English at Sydenham Library",
@@ -903,7 +903,7 @@
 "src": "Eventbrite",
 "desc": "Join our resin art classes in Melbourne! Discover fun painting classes near you. Book now on Eventbrite!",
 "addr": "555 Flinders Ln, Melbourne, VIC 3008",
-"c": "vino"
+"c": "crafting"
 },
 {
 "t": "Textured Moonlight Making Workshop in Melbourne",
@@ -1806,7 +1806,7 @@
 "p": "",
 "u": "https://www.eventfinda.com.au/2026/mosaic-art-create-take-home2/melbourne/southbank",
 "src": "Eventfinda",
-"c": "arte"
+"c": "crafting"
 },
 {
 "t": "Sunday Night Stand-Up at Club Voltaire Comedy",
@@ -2379,7 +2379,7 @@
 "src": "Eventbrite",
 "desc": "Bring your own project, come and learn or ask for help!",
 "addr": "270 Canterbury Road, Forest Hill, VIC 3131",
-"c": "corsi"
+"c": "crafting"
 },
 {
 "t": "Open Library Induction - Bargoonga Nganjin North Fitzroy Library",
@@ -2564,7 +2564,7 @@
 "src": "Eventbrite",
 "desc": "Get creative and embrace the Christmas spirit by designing and making your own festive wreath!",
 "addr": "158 Evans Street, Sunbury, VIC 3429",
-"c": "altro"
+"c": "crafting"
 },
 {
 "t": "Grounds for Good",
@@ -2690,7 +2690,7 @@
 "src": "Eventbrite",
 "desc": "Get festive and crafty by making your own Christmas blooms in this hands-on workshop!",
 "addr": "Gordon Avenue, Geelong, VIC 3220",
-"c": "corsi"
+"c": "crafting"
 },
 {
 "t": "ILIO Club Wellness Pilates",
@@ -4034,7 +4034,7 @@
 "src": "Eventbrite",
 "desc": "Always wanted to learn how to sew but no idea where to begin? We'll get you started - for free!",
 "addr": "128 Moor Street, Fitzroy, VIC 3065",
-"c": "moda"
+"c": "crafting"
 },
 {
 "t": "Chadstone Community Drum Cicle",
@@ -4180,7 +4180,7 @@
 "src": "Eventbrite",
 "desc": "Guided by the wabi-sabi philosophy, this mindful workshop invites guests to create minimalist Christmas wreaths.",
 "addr": "7 High Street, Hastings, VIC 3915",
-"c": "corsi"
+"c": "crafting"
 },
 {
 "t": "Chill & Chat at Deer Park Library",
@@ -4222,7 +4222,7 @@
 "src": "Eventbrite",
 "desc": "Get creative and get ready for Christmas by designing and making your own festive decorations at one or all our Christmas Craft Stations!",
 "addr": "20 Dornoch Drive, Sunbury, VIC 3429",
-"c": "corsi"
+"c": "crafting"
 },
 {
 "t": "Ground & Grow - Weekly Vinyasa Yoga at Flagstaff Gardens (English Class)",
@@ -4446,7 +4446,7 @@
 "src": "Eventbrite",
 "desc": "Use seasonal foliage to create a Christmas wreath. Audience: Adults",
 "addr": "4 Neale Road, Deer Park, VIC 3023",
-"c": "corsi"
+"c": "crafting"
 },
 {
 "t": "Meet N Greet with Jamie Elliott in Truganina!",
@@ -4505,7 +4505,7 @@
 "src": "Eventbrite",
 "desc": "Everything is included: clay, tools, glazes and firing. I’ll guide you the whole way, from your first lump of clay to your finished pieces.",
 "addr": "305 Milners Road, Launching Place, VIC 3139",
-"c": "corsi"
+"c": "crafting"
 },
 {
 "t": "The Festive Reset - Floating Sound Bath at 1 Hotel Melbourne",
@@ -7123,7 +7123,7 @@
 "src": "Eventbrite",
 "desc": "A weekly social gathering for craft lovers of all kinds!",
 "addr": "50 Wheatsheaf Road, Glenroy, VIC 3046",
-"c": "corsi"
+"c": "crafting"
 },
 {
 "t": "Lysterfield Lake Park Walk",
@@ -7207,7 +7207,7 @@
 "src": "Eventbrite",
 "desc": "A friendly crochet group for beginners and experts!",
 "addr": "270 Canterbury Road, Forest Hill, VIC 3131",
-"c": "corsi"
+"c": "crafting"
 },
 {
 "t": "English Conversation class",
@@ -7336,7 +7336,7 @@
 "src": "Eventbrite",
 "desc": "Make your own Christmas Wreath with native flowers and foliage with our nursery team.",
 "addr": "555 Great Ocean Road, Bellbrae, VIC 3228",
-"c": "corsi"
+"c": "crafting"
 },
 {
 "t": "Our Library Van: Family Storytime - Rye Community House",
@@ -9190,7 +9190,7 @@
 "src": "Eventbrite",
 "desc": "Create, decorate, and personalise your own beautiful journal in a fun and inspiring, creative workshop for ages 8+.",
 "addr": "11 Wharf Street, Docklands, VIC 3008",
-"c": "corsi"
+"c": "crafting"
 },
 {
 "t": "DC Warehouse Opening Trade Day!",
@@ -9354,7 +9354,7 @@
 "src": "Eventbrite",
 "desc": "Learn to slow down, focus, and create beautiful calligraphy at our beginner-friendly workshop!",
 "addr": "31 Clarice Road #unit3/29, Box Hill South, VIC 3128",
-"c": "corsi"
+"c": "crafting"
 },
 {
 "t": "Mosaic Art Classes Sunbury: Turkish Lamp Workshop",
@@ -9368,7 +9368,7 @@
 "src": "Eventbrite",
 "desc": "Art Masterclass is a premier, boutique art Studio, offering a mix of traditional craft pop-up classes in Sunbury. Book Now!",
 "addr": "531 Elizabeth Drive, Sunbury, VIC 3429",
-"c": "arte"
+"c": "crafting"
 },
 {
 "t": "Saturday Markets at Creative Geelong",
@@ -9618,7 +9618,7 @@
 "src": "Eventbrite",
 "desc": "Design and craft your own cute accessory or fridge magnet with air-dry clay – fun, fast!",
 "addr": "31 Clarice Road #unit3/29, Box Hill South, VIC 3128",
-"c": "corsi"
+"c": "crafting"
 },
 {
 "t": "Painting Workshop: Artist Refrigerator Magnets",
@@ -9705,7 +9705,7 @@
 "src": "Eventbrite",
 "desc": "Design your own ceramic masterpiece in Melbourne!",
 "addr": "31 Clarice Road #unit3/29, Box Hill South, VIC 3128",
-"c": "corsi"
+"c": "crafting"
 },
 {
 "t": "Sound Bath in Fitzroy Gardens",
@@ -10008,7 +10008,7 @@
 "src": "Eventbrite",
 "desc": "’Tis the season to sparkle. Make something gloriously ugly at our DIY workshop. We’ll put in a good word with Santa if you wear it home!",
 "addr": "15-85 Gladstone St Tower B, South Melbourne, VIC 3205",
-"c": "corsi"
+"c": "crafting"
 },
 {
 "t": "NORTHERN VOICES SOCIAL CHOIR",
@@ -10054,7 +10054,7 @@
 "src": "Eventbrite",
 "desc": "Warm up your fingers and get ready to explore textures with clay! Use beautiful leaves to create ornaments, bowls, plaques & trinket holders",
 "addr": "252 Graham Street, Port Melbourne, VIC 3207",
-"c": "corsi"
+"c": "crafting"
 },
 {
 "t": "BFT Berg/Watsy Christmas Party",
@@ -11967,7 +11967,7 @@
 "src": "Eventbrite",
 "desc": "Join Bianca Easton (a proud BoonWurrung woman) from @weavingconnectionsnaarm for an intimate workshop learning the wrap weaving technique.",
 "addr": "Abbotsford Convent 1 Hellier Street, Collingwood, VIC 3065",
-"c": "corsi"
+"c": "crafting"
 },
 {
 "t": "End of Year Sunday Sesh",
@@ -12273,7 +12273,7 @@
 "src": "Eventbrite",
 "desc": "Celebrate the season with a mindful afternoon of wreath-making at 1 Hotel Melbourne.",
 "addr": "9 Maritime Place, Docklands, VIC 3008",
-"c": "altro"
+"c": "crafting"
 },
 {
 "t": "Ally’s cool Christmas sleepover",
